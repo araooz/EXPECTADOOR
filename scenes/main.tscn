@@ -1,59 +1,52 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cpghhod4vlf2x"]
 
-[ext_resource type="Script" path="res://scripts/experience_controller.gd" id="1_experience_controller"]
-[ext_resource type="Script" path="res://scripts/audio_controller.gd" id="2_audio_controller"]
+[ext_resource type="Script" uid="uid://b6g6mvsxwe768" path="res://scripts/experience_controller.gd" id="1_experience_controller"]
+[ext_resource type="Script" uid="uid://1gjrsfkacj3o" path="res://scripts/audio_controller.gd" id="2_audio_controller"]
 [ext_resource type="PackedScene" path="res://scenes/corridor.tscn" id="3_corridor"]
 [ext_resource type="PackedScene" path="res://scenes/door.tscn" id="4_door"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="6_player"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="7_hud"]
-[ext_resource type="Script" path="res://scripts/dev_speed.gd" id="9_dev_speed"]
-[ext_resource type="AudioStream" path="res://assets/audio/goodbye_to_a_world.mp3" id="8_goodbye_to_a_world"]
+[ext_resource type="AudioStream" uid="uid://c5pci2sib3x0p" path="res://assets/audio/goodbye_to_a_world.mp3" id="8_goodbye_to_a_world"]
+[ext_resource type="Script" uid="uid://dq1i5ps7mobha" path="res://scripts/dev_speed.gd" id="9_dev_speed"]
 
 [sub_resource type="Environment" id="Environment_1"]
 background_mode = 1
-background_color = Color(0, 0, 0, 1)
 ambient_light_source = 2
-ambient_light_color = Color(0, 0, 0, 1)
 ambient_light_energy = 0.0
 reflected_light_source = 1
 tonemap_mode = 3
 tonemap_white = 6.0
 glow_enabled = true
-glow_levels/1 = 0.0
 glow_levels/2 = 0.0
 glow_levels/3 = 0.5
 glow_levels/4 = 0.7
 glow_levels/5 = 0.5
-glow_levels/6 = 0.0
 glow_normalized = true
 glow_intensity = 0.6
-glow_bloom = 0.0
-glow_blend_mode = 1
-glow_hdr_threshold = 1.0
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=1236839753]
 script = ExtResource("1_experience_controller")
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=335948348]
 environment = SubResource("Environment_1")
 
-[node name="Corridor" parent="." instance=ExtResource("3_corridor")]
+[node name="Corridor" parent="." unique_id=1725368396 instance=ExtResource("3_corridor")]
 
-[node name="Door" parent="." instance=ExtResource("4_door")]
-position = Vector3(0.0, 0.0, -75.0)
+[node name="Door" parent="." unique_id=1459118695 instance=ExtResource("4_door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -75)
 
-[node name="Player" parent="." instance=ExtResource("6_player")]
-position = Vector3(0.0, 0.02, 0.8)
+[node name="Player" parent="." unique_id=1808899766 instance=ExtResource("6_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0.8)
 
-[node name="AudioController" type="Node" parent="."]
+[node name="AudioController" type="Node" parent="." unique_id=258772303]
 script = ExtResource("2_audio_controller")
 
-[node name="Music" type="AudioStreamPlayer" parent="AudioController"]
+[node name="Music" type="AudioStreamPlayer" parent="AudioController" unique_id=1694430236]
 stream = ExtResource("8_goodbye_to_a_world")
 volume_db = -80.0
 bus = &"Ambience"
 
-[node name="Hud" parent="." instance=ExtResource("7_hud")]
+[node name="Hud" parent="." unique_id=694936870 instance=ExtResource("7_hud")]
 
-[node name="DevSpeed" type="Node" parent="."]
+[node name="DevSpeed" type="Node" parent="." unique_id=31661327]
 script = ExtResource("9_dev_speed")
