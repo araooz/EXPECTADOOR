@@ -102,6 +102,15 @@ func _ready() -> void:
 	_player.ready_to_start.connect(func() -> void: is_started = true, CONNECT_ONE_SHOT)
 
 
+## R reinicia la obra desde el negro inicial, para mostrarla a otra persona sin
+## cerrar la ventana. Recargar la escena devuelve todo a su estado de partida
+## (la velocidad de desarrollo vuelve a x1 y el bus de audio se restablece).
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("restart_experience"):
+		get_viewport().set_input_as_handled()
+		get_tree().reload_current_scene()
+
+
 func _process(delta: float) -> void:
 	if phase == Phase.ABSENCE or not is_started:
 		return

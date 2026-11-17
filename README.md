@@ -200,6 +200,7 @@ Desde la terminal: `godot --path .` (o `godot -e --path .` para abrir el editor)
 | Ratón | Mirar en cualquier dirección (vertical limitada a ±89°) |
 | `Esc` | Liberar o volver a capturar el cursor (no cierra la aplicación) |
 | Clic | Volver a capturar el cursor |
+| `R` | Reiniciar la experiencia completa desde el negro inicial (también en VR, desde el teclado del PC) |
 
 No hay ningún control de desplazamiento ni ninguna indicación en pantalla. Para salir,
 se cierra la ventana.

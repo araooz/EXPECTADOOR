@@ -53,6 +53,11 @@ func _enable_xr() -> void:
 	_xr_overlay.show()
 	_xr_interface.session_focussed.connect(_on_xr_session_focussed)
 	_xr_interface.pose_recentered.connect(_center_view)
+	# Al reiniciar la obra (R) la sesión del visor ya tiene el foco y la señal
+	# no vuelve a emitirse: se arranca directamente.
+	var openxr := _xr_interface as OpenXRInterface
+	if openxr and openxr.get_session_state() == OpenXRInterface.SESSION_STATE_FOCUSED:
+		_on_xr_session_focussed.call_deferred()
 
 
 ## Sitúa la vista: la cabeza en el origen (a la altura de los ojos de la escena)
